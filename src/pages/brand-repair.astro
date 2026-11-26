@@ -2,19 +2,24 @@
 import Base from '../layouts/Base.astro';
 import Cta from '../components/Cta.astro';
 import Author from '../components/Author.astro';
-import { SITE } from '../site';
+import { SITE, IMG } from '../site';
 ---
-<Base title="ブランドリペア講座・体験会" description="中古ブランド品を直して販売する「ブランドリペア」を、リペア歴8年・販売実績1,200品以上の講師から学べる講座と体験会のご案内です。">
+<Base title="ブランドリペア講座・体験会" description="中古ブランド品を直して販売する「ブランドリペア」を、リペア歴8年・販売実績1,200品以上の講師から学べる講座と体験会のご案内です。" image={IMG.beforeAfterWallet}>
+<main class="article"><div class="wrap">
   <h1>ブランドリペア講座・体験会</h1>
+  <img class="eyecatch" src={IMG.workshop} alt="ブランドリペアの作業風景" />
   <div class="lead">
     リペア歴8年・販売実績1,200品以上の講師が、ブランドリペアの技術から仕入れ・販売までを教える講座です。まずは体験会で、実際にリペアを体験できます。
   </div>
 
+  <div class="prose">
   <h2>講座をつくった人</h2>
   <p>
     講師の{SITE.supervisor.name}は、19年間会社員として働きながら、副業でブランドリペアを始めました。土日だけで月40〜60万円の副収入になり、その後独立。現在も現役でリペア販売を続けています。
   </p>
   <p>講座や会員サイト、体験会の仕組みは、マーケターの{SITE.author.name}がつくっています。</p>
+
+  <figure><img src={IMG.beforeAfterWallet} alt="リペア前とリペア後の財布" loading="lazy" /><figcaption>リペア前（左）と、リペアして販売した財布（右）</figcaption></figure>
 
   <h2>ブランドリペアの魅力</h2>
   <ul>
@@ -36,6 +41,8 @@ import { SITE } from '../site';
   </ol>
   <p>少人数制なので、気になることはその場で講師に何でも聞けます。</p>
 
+  <figure><img src={IMG.paintCompare} alt="市販の塗料とプロ仕様の塗料の仕上がりの比較" loading="lazy" /><figcaption>市販の塗料（左）とプロ仕様の塗料（右）の仕上がりの違い</figcaption></figure>
+
   <h2>講座で学べること</h2>
   <p>
     オンライン講座は28章、解説付きのリペア動画は約8時間です。革の知識、色の戻し方、角スレや金メッキの補修、純正ホックの修理、商品写真の撮り方、仕入れと販売まで学べます。対面のサポートは、埼玉・大阪・京都の工房で受けられます。
@@ -47,6 +54,8 @@ import { SITE } from '../site';
     <li><a href="/articles/brand-repair-kasegenai/">ブランドリペアは稼げない？実際の収益例</a></li>
   </ul>
 
+  </div>
   <Cta />
   <Author />
+</div></main>
 </Base>

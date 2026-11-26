@@ -5,8 +5,9 @@ import { SITE } from '../site';
   <div>
     <strong>この記事を書いた人：{SITE.author.name}</strong>
     {SITE.author.profile}
-    <br />
-    <strong style="margin-top:8px">技術監修：{SITE.supervisor.name}</strong>
-    {SITE.supervisor.org}。{SITE.supervisor.profile}
+    <div class="sup">
+      <strong>技術監修：{SITE.supervisor.name}</strong>
+      {SITE.supervisor.org}。{SITE.supervisor.profile}
+    </div>
   </div>
 </aside>

@@ -2,6 +2,7 @@
 title: ブランドリペアとは？仕事内容と始め方をわかりやすく解説
 description: ブランドリペアとは、使い古した中古ブランド品の色や傷を直して、メルカリなどで販売する仕事です。仕事の流れ、できる修理の種類、向いている人、始め方を、リペア歴8年の講師の監修でまとめました。
 category: ブランドリペア
+image: https://top-quality-recolor.com/wordpress/wp-content/uploads/2023/04/S__38412291.jpg
 published: 2026-11-26
 faq:
   - q: ブランドリペアに資格は必要ですか？
@@ -26,6 +27,8 @@ faq:
 
 傷んだ商品は安く仕入れられ、きれいに直せば中古の相場で売れます。この差が利益になるため、当講座の実例では利益率は40〜80%です。
 
+<figure><img src="https://top-quality-recolor.com/wordpress/wp-content/uploads/2023/12/S__10231833-1024x1024.jpg" alt="リペア前とリペア後の財布" loading="lazy" /><figcaption>リペア前（左）と、色を戻して販売した財布（右）</figcaption></figure>
+
 ## できる修理の種類
 
 色を戻す作業が中心ですが、それ以外の修理もできるようになります。
@@ -43,6 +46,8 @@ faq:
 ## 市販の塗料では、なぜうまくいかないのか
 
 ネットの情報を見ながら市販の革用塗料で直そうとすると、ヒビ割れたり、ガビガビ・カチカチの仕上がりになりやすいです。これでは買った人に喜ばれる前に、クレームになってしまいます。
+
+<figure><img src="https://top-quality-recolor.com/wordpress/wp-content/uploads/2023/07/S__4882438-1024x642.jpg" alt="市販の塗料とプロ仕様の塗料の比較" loading="lazy" /><figcaption>市販の塗料（左）とプロ仕様の塗料（右）の仕上がりの違い</figcaption></figure>
 
 当講座では、ハイブランドの塗装にも使われるプロ仕様の塗料を、3社分独自に配合して使っています。
 

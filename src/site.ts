@@ -33,3 +33,16 @@ export const CATEGORIES = [
   { name: '手に職', slug: 'tenishoku' },
   { name: '安全な副業', slug: 'anzen' },
 ] as const;
+
+// 写真（小堀さんのサイトに掲載中の実例。あとでこのサイト内に移す）
+const U = 'https://top-quality-recolor.com/wordpress/wp-content/uploads';
+export const IMG = {
+  beforeAfterWallet: `${U}/2023/12/S__10231833-1024x1024.jpg`,
+  workshop: `${U}/2023/08/S__7331845-1024x576.jpg`,
+  redBefore: `${U}/2023/03/S__37969934-1014x1024.jpg`,
+  redAfter: `${U}/2023/03/S__37969935-1024x1014.jpg`,
+  chanelRow: `${U}/2023/04/S__38412291.jpg`,
+  sourced: `${U}/2023/03/S__37953563-1024x576.jpg`,
+  orangeSteps: `${U}/2023/06/S__2088963.jpg`,
+  paintCompare: `${U}/2023/07/S__4882438-1024x642.jpg`,
+};

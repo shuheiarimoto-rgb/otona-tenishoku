@@ -1,30 +1,70 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { SITE } from '../site';
+import { SITE, IMG } from '../site';
 
 const articles = (await getCollection('articles')).sort(
   (a, b) => b.data.published.valueOf() - a.data.published.valueOf(),
 );
 ---
-<Base title={SITE.name}>
-  <h1>40代・50代から、在宅で一生続けられる「手に職」を</h1>
-  <div class="lead">{SITE.description}</div>
+<Base title={SITE.name} image={IMG.beforeAfterWallet}>
+  <section class="hero">
+    <div class="wide">
+      <div>
+        <h1>40代・50代から、<br />在宅で<em>一生続けられる</em><br />「手に職」を。</h1>
+        <p>年齢に関係なく、自宅で自分のペースで続けられる仕事を、実際の数字とともに紹介します。</p>
+        <a class="btn" href="/articles/brand-repair-toha/">ブランドリペアを知る</a>
+      </div>
+      <div class="photos">
+        <img src={IMG.chanelRow} alt="リペアで色を戻したブランド財布" loading="eager" />
+        <img src={IMG.redBefore} alt="リペア前の赤い財布" loading="eager" />
+        <img src={IMG.redAfter} alt="リペア後の赤い財布" loading="eager" />
+      </div>
+    </div>
+  </section>
 
-  <h2>新着記事</h2>
-  <div class="cards">
-    {articles.map((a) => (
-      <a class="card" href={`/articles/${a.id}/`}>
-        <span class="cat">{a.data.category}</span>
-        <span class="t">{a.data.title}</span>
-        <span class="d">{a.data.description}</span>
-      </a>
-    ))}
-  </div>
+  <section class="block">
+    <div class="wide">
+      <h2 class="sec-title">こんなお悩みはありませんか？</h2>
+      <p class="sec-sub">ひとつでも当てはまる方に読んでほしいメディアです</p>
+      <div class="worries">
+        <div>パートの時給では、この先が不安</div>
+        <div>家族の時間を大切にしながら働きたい</div>
+        <div>年齢に関係なく続けられる仕事がほしい</div>
+        <div>怪しい副業にはだまされたくない</div>
+      </div>
+    </div>
+  </section>
 
-  <h2>ブランドリペア講座・体験会</h2>
-  <p>
-    使い古した中古ブランド品を直して販売する「ブランドリペア」を、プロの講師から学べる講座です。まずは体験会で、実際に手を動かしてみてください。
-  </p>
-  <p><a href="/brand-repair/">講座と体験会の詳しい内容を見る</a></p>
+  <section class="block alt">
+    <div class="wide">
+      <h2 class="sec-title">いま注目の手に職「ブランドリペア」</h2>
+      <p class="sec-sub">使い古した中古ブランド品を直して、販売する仕事です</p>
+      <div class="stats">
+        <div><b>40〜80%</b><span>利益率（講座の実例）</span></div>
+        <div><b>1畳</b><span>あれば自宅で始められる</span></div>
+        <div><b>資格不要</b><span>必要なのは技術と知識</span></div>
+      </div>
+      <p style="text-align:center;margin-top:28px"><a class="btn ghost" href="/brand-repair/">講座・体験会の詳細を見る</a></p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wide">
+      <h2 class="sec-title">新着記事</h2>
+      <p class="sec-sub">はじめての方は、ここから読むのがおすすめです</p>
+      <div class="cards">
+        {articles.map((a) => (
+          <a class="card" href={`/articles/${a.id}/`}>
+            {a.data.image && <img src={a.data.image} alt="" loading="lazy" />}
+            <div class="body">
+              <span class="cat">{a.data.category}</span>
+              <span class="t">{a.data.title}</span>
+              <span class="d">{a.data.description.slice(0, 60)}…</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
 </Base>
