@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site';
+
+const articles = (await getCollection('articles')).sort(
+  (a, b) => b.data.published.valueOf() - a.data.published.valueOf(),
+);
+---
+<Base title={SITE.name}>
+  <h1>40代・50代から、在宅で一生続けられる「手に職」を</h1>
+  <div class="lead">{SITE.description}</div>
+
+  <h2>新着記事</h2>
+  <div class="cards">
+    {articles.map((a) => (
+      <a class="card" href={`/articles/${a.id}/`}>
+        <span class="cat">{a.data.category}</span>
+        <span class="t">{a.data.title}</span>
+        <span class="d">{a.data.description}</span>
+      </a>
+    ))}
+  </div>
+
+  <h2>ブランドリペア講座・体験会</h2>
+  <p>
+    使い古した中古ブランド品を直して販売する「ブランドリペア」を、プロの講師から学べる講座です。まずは体験会で、実際に手を動かしてみてください。
+  </p>
+  <p><a href="/brand-repair/">講座と体験会の詳しい内容を見る</a></p>
+</Base>

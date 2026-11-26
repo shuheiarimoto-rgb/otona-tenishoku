@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site';
+---
+<Base title="運営者情報" description={`${SITE.name}の運営者情報です。運営会社、編集責任者、技術監修者を掲載しています。`}>
+  <h1>運営者情報</h1>
+  <div class="lead">
+    {SITE.name}は、{SITE.company.name}が運営しています。記事は{SITE.author.name}が書き、ブランドリペアの技術は{SITE.supervisor.name}が監修しています。
+  </div>
+
+  <h2>運営会社</h2>
+  <table>
+    <tr><th>会社名</th><td>{SITE.company.name}</td></tr>
+    <tr><th>代表者</th><td>{SITE.company.representative}</td></tr>
+    <tr><th>所在地</th><td>{SITE.company.address}</td></tr>
+    <tr><th>お問い合わせ</th><td>準備中</td></tr>
+  </table>
+
+  <h2>編集責任者</h2>
+  <p><strong>{SITE.author.name}</strong><br />{SITE.author.profile}</p>
+
+  <h2>技術監修</h2>
+  <p><strong>{SITE.supervisor.name}</strong>（{SITE.supervisor.org}）<br />{SITE.supervisor.profile}</p>
+
+  <h2>このサイトの方針</h2>
+  <ul>
+    <li>収入の例は、実際の講師・受講生の数字だけを載せます。成果には個人差があります。</li>
+    <li>情報が古くなったときは、更新日を書いて内容を直します。</li>
+  </ul>
+</Base>

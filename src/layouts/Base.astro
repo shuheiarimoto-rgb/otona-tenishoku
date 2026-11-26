@@ -1,0 +1,64 @@
+---
+import '../styles/global.css';
+import { SITE } from '../site';
+
+interface Props {
+  title: string;
+  description?: string;
+  jsonLd?: object[];
+}
+const { title, description = SITE.description, jsonLd = [] } = Astro.props;
+const fullTitle = title === SITE.name ? title : `${title}｜${SITE.name}`;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE.company.name,
+  url: SITE.url,
+  address: SITE.company.address,
+  founder: { '@type': 'Person', name: SITE.company.representative },
+};
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content="website" />
+    <script type="application/ld+json" set:html={JSON.stringify(org)} />
+    {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap">
+        <a class="logo" href="/">{SITE.name}</a>
+        <nav>
+          <a href="/brand-repair/">ブランドリペア</a>
+          <a href="/about/">運営者情報</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="wrap">
+        <slot />
+      </div>
+    </main>
+    <footer class="site">
+      <div class="wrap">
+        <p>
+          <a href="/about/">運営者情報</a>
+          <a href="/brand-repair/">ブランドリペア講座・体験会</a>
+        </p>
+        <p>© {new Date().getFullYear()} {SITE.company.name}</p>
+      </div>
+    </footer>
+  </body>
+</html>
