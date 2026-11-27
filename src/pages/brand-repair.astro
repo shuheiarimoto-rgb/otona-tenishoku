@@ -4,7 +4,7 @@ import Cta from '../components/Cta.astro';
 import Author from '../components/Author.astro';
 import { SITE, IMG } from '../site';
 ---
-<Base title="ブランドリペア講座・体験会" description="中古ブランド品を直して販売する「ブランドリペア」を、リペア歴8年・販売実績1,200品以上の講師から学べる講座と体験会のご案内です。" image={IMG.beforeAfterWallet}>
+<Base title="ブランドリペア講座・体験会" description="中古ブランド品を直して販売する「ブランドリペア」を、リペア歴8年・販売実績1,200品以上の講師から学べる講座と体験会のご案内です。" image={IMG.baPinkBoy}>
 <main class="article"><div class="wrap">
   <h1>ブランドリペア講座・体験会</h1>
   <img class="eyecatch" src={IMG.workshop} alt="ブランドリペアの作業風景" />
@@ -19,7 +19,7 @@ import { SITE, IMG } from '../site';
   </p>
   <p>講座や会員サイト、体験会の仕組みは、マーケターの{SITE.author.name}がつくっています。</p>
 
-  <figure><img src={IMG.beforeAfterWallet} alt="リペア前とリペア後の財布" loading="lazy" /><figcaption>リペア前（左）と、リペアして販売した財布（右）</figcaption></figure>
+  <div class="gallery"><figure><img src={IMG.baLavender} alt="カードケースのリペア前と後" loading="lazy" /><figcaption>カードケース</figcaption></figure><figure><img src={IMG.baPinkZip} alt="長財布のリペア前と後" loading="lazy" /><figcaption>長財布</figcaption></figure><figure><img src={IMG.baPinkBoy} alt="二つ折り財布のリペア前と後" loading="lazy" /><figcaption>二つ折り財布</figcaption></figure></div>
 
   <h2>ブランドリペアの魅力</h2>
   <ul>

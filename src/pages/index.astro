@@ -7,18 +7,24 @@ const articles = (await getCollection('articles')).sort(
   (a, b) => b.data.published.valueOf() - a.data.published.valueOf(),
 );
 ---
-<Base title={SITE.name} image={IMG.beforeAfterWallet}>
+<Base title={SITE.name} image={IMG.baPinkBoy}>
   <section class="hero">
     <div class="wide">
-      <div>
-        <h1>40代・50代から、<br />在宅で<em>一生続けられる</em><br />「手に職」を。</h1>
-        <p>年齢に関係なく、自宅で自分のペースで続けられる仕事を、実際の数字とともに紹介します。</p>
-        <a class="btn" href="/articles/brand-repair-toha/">ブランドリペアを知る</a>
+      <div class="hero-copy">
+        <p class="eyebrow">40代・50代からの在宅ワーク</p>
+        <h1>自宅で、一生続けられる<br /><em>「手に職」</em>を。</h1>
+        <p>年齢に関係なく、自分のペースで続けられる仕事を、実際の数字と実例で紹介するメディアです。</p>
+        <div class="hero-btns">
+          <a class="btn" href="/articles/brand-repair-toha/">ブランドリペアを知る</a>
+          <a class="btn ghost" href="/brand-repair/">体験会を見る</a>
+        </div>
       </div>
-      <div class="photos">
-        <img src={IMG.chanelRow} alt="リペアで色を戻したブランド財布" loading="eager" />
-        <img src={IMG.redBefore} alt="リペア前の赤い財布" loading="eager" />
-        <img src={IMG.redAfter} alt="リペア後の赤い財布" loading="eager" />
+      <div class="hero-visual">
+        <img class="main" src={IMG.workshop} alt="ブランドリペア体験会の様子" loading="eager" />
+        <figure class="float">
+          <img src={IMG.baPinkZip} alt="リペア前とリペア後のピンクの財布" loading="eager" />
+          <figcaption>色あせた財布が、新品のような色に</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -38,14 +44,21 @@ const articles = (await getCollection('articles')).sort(
 
   <section class="block alt">
     <div class="wide">
-      <h2 class="sec-title">いま注目の手に職「ブランドリペア」</h2>
-      <p class="sec-sub">使い古した中古ブランド品を直して、販売する仕事です</p>
+      <p class="eyebrow center">注目の手に職</p>
+      <h2 class="sec-title">使い古したブランド品が、よみがえる</h2>
+      <p class="sec-sub">色あせや傷を直して販売する「ブランドリペア」の実例です</p>
+      <div class="gallery">
+        <figure><img src={IMG.baLavender} alt="ラベンダー色のカードケースのリペア前と後" loading="lazy" /><figcaption>カードケース</figcaption></figure>
+        <figure><img src={IMG.baPinkZip} alt="ピンクの長財布のリペア前と後" loading="lazy" /><figcaption>長財布</figcaption></figure>
+        <figure><img src={IMG.baPinkBoy} alt="ピンクの二つ折り財布のリペア前と後" loading="lazy" /><figcaption>二つ折り財布</figcaption></figure>
+      </div>
       <div class="stats">
         <div><b>40〜80%</b><span>利益率（講座の実例）</span></div>
         <div><b>1畳</b><span>あれば自宅で始められる</span></div>
         <div><b>資格不要</b><span>必要なのは技術と知識</span></div>
       </div>
-      <p style="text-align:center;margin-top:28px"><a class="btn ghost" href="/brand-repair/">講座・体験会の詳細を見る</a></p>
+      <p class="note center">※仕上がりは素材や状態によって異なります。成果には個人差があります。</p>
+      <p class="center" style="margin-top:24px"><a class="btn" href="/brand-repair/">講座・体験会の詳細を見る</a></p>
     </div>
   </section>
 
@@ -64,6 +77,18 @@ const articles = (await getCollection('articles')).sort(
             </div>
           </a>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="wide supervisor">
+      <img src={IMG.jun} alt={`技術監修 ${SITE.supervisor.name}`} loading="lazy" />
+      <div>
+        <p class="eyebrow">技術監修</p>
+        <h2>{SITE.supervisor.name}</h2>
+        <p class="note">{SITE.supervisor.org}</p>
+        <p>{SITE.supervisor.profile}</p>
       </div>
     </div>
   </section>

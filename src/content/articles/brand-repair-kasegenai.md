@@ -2,7 +2,7 @@
 title: ブランドリペアは稼げない？実際の収益例と、稼げない人の共通点
 description: ブランドリペアは、売れる商品を仕入れてプロ仕様の塗料で直せば稼げる仕事です。6商品・作業10時間で利益約22万円の実例と、稼げない人に共通する3つの原因をまとめました。
 category: ブランドリペア
-image: https://top-quality-recolor.com/wordpress/wp-content/uploads/2023/03/S__37953563-1024x576.jpg
+image: https://utagesystem.s3.ap-northeast-1.amazonaws.com/FUbGSeflecYW/ZPctqW3PfHhH/wRxDXwU1TCTxgXxL4fxKHpvIWlkZDUfms17guYPV.png
 published: 2026-11-26
 faq:
   - q: ブランドリペアは本当に稼げますか？
@@ -31,7 +31,7 @@ faq:
 
 1商品あたりの利益は約3.6万円です。
 
-<figure><img src="https://top-quality-recolor.com/wordpress/wp-content/uploads/2023/04/S__38412291.jpg" alt="リペアして販売したブランド財布" loading="lazy" /><figcaption>リペアして販売したブランド財布の例</figcaption></figure>
+<figure><img src="https://utagesystem.s3.ap-northeast-1.wasabisys.com/FUbGSeflecYW/bi37nCbjN9vS.jpg" alt="リペアして販売したブランド財布" loading="lazy" /><figcaption>リペア前（上）とリペア後（下）のカードケース</figcaption></figure>
 
 ## 実践している人の例
 

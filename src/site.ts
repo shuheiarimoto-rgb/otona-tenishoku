@@ -34,15 +34,13 @@ export const CATEGORIES = [
   { name: '安全な副業', slug: 'anzen' },
 ] as const;
 
-// 写真（小堀さんのサイトに掲載中の実例。あとでこのサイト内に移す）
-const U = 'https://top-quality-recolor.com/wordpress/wp-content/uploads';
+// 写真（LPで使っている高画質の写真。UTAGEのメディアに保存されているもの）
+const S3 = 'https://utagesystem.s3.ap-northeast-1';
 export const IMG = {
-  beforeAfterWallet: `${U}/2023/12/S__10231833-1024x1024.jpg`,
-  workshop: `${U}/2023/08/S__7331845-1024x576.jpg`,
-  redBefore: `${U}/2023/03/S__37969934-1014x1024.jpg`,
-  redAfter: `${U}/2023/03/S__37969935-1024x1014.jpg`,
-  chanelRow: `${U}/2023/04/S__38412291.jpg`,
-  sourced: `${U}/2023/03/S__37953563-1024x576.jpg`,
-  orangeSteps: `${U}/2023/06/S__2088963.jpg`,
-  paintCompare: `${U}/2023/07/S__4882438-1024x642.jpg`,
+  workshop: `${S3}.amazonaws.com/FUbGSeflecYW/ZPctqW3PfHhH/wRxDXwU1TCTxgXxL4fxKHpvIWlkZDUfms17guYPV.png`,
+  baLavender: `${S3}.wasabisys.com/FUbGSeflecYW/bi37nCbjN9vS.jpg`,
+  baPinkZip: `${S3}.wasabisys.com/FUbGSeflecYW/AoFOIb0rQNcN.jpg`,
+  baPinkBoy: `${S3}.wasabisys.com/FUbGSeflecYW/BEU8kXXtPNTa.jpg`,
+  jun: `${S3}.amazonaws.com/FUbGSeflecYW/9xKofiIiPypq/T7SmRJeJPtVW5efOeGZU4f7elnAUQLKMkbfviCl1.jpg`,
+  paintCompare: 'https://top-quality-recolor.com/wordpress/wp-content/uploads/2023/07/S__4882438-1024x642.jpg',
 };
