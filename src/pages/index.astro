@@ -1,22 +1,26 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { SITE, IMG } from '../site';
+import Sidebar from '../components/Sidebar.astro';
+import ArticleList from '../components/ArticleList.astro';
+import { SITE, IMG, CATEGORIES } from '../site';
 
 const articles = (await getCollection('articles')).sort(
   (a, b) => b.data.published.valueOf() - a.data.published.valueOf(),
 );
+const pickup = articles.find((a) => a.id === 'brand-repair-toha') ?? articles[0];
+const byCat = CATEGORIES.map((c) => ({ c, items: articles.filter((a) => a.data.category === c.name).slice(0, 4) })).filter((x) => x.items.length);
+const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url + '/' }];
 ---
-<Base title={SITE.name} image={IMG.baPinkBoy}>
+<Base title={SITE.name} image={IMG.baPinkBoy} jsonLd={jsonLd}>
   <section class="hero">
     <div class="wide">
       <div class="hero-copy">
         <p class="eyebrow">40代・50代からの在宅ワーク</p>
         <h1>自宅で、一生続けられる<br /><em>「手に職」</em>を。</h1>
-        <p>年齢に関係なく、自分のペースで続けられる仕事を、実際の数字と実例で紹介するメディアです。</p>
+        <p>年齢に関係なく、自分のペースで続けられる仕事を、実際の数字と実例で紹介する情報メディアです。</p>
         <div class="hero-btns">
-          <a class="btn" href="/articles/brand-repair-toha/">ブランドリペアを知る</a>
-          <a class="btn ghost" href="/brand-repair/">体験会を見る</a>
+          <a class="btn" href={`/articles/${pickup.id}/`}>まずはこの記事から読む</a>
         </div>
       </div>
       <div class="hero-visual">
@@ -29,67 +33,42 @@ const articles = (await getCollection('articles')).sort(
     </div>
   </section>
 
-  <section class="block">
-    <div class="wide">
-      <h2 class="sec-title">こんなお悩みはありませんか？</h2>
-      <p class="sec-sub">ひとつでも当てはまる方に読んでほしいメディアです</p>
-      <div class="worries">
-        <div>パートの時給では、この先が不安</div>
-        <div>家族の時間を大切にしながら働きたい</div>
-        <div>年齢に関係なく続けられる仕事がほしい</div>
-        <div>怪しい副業にはだまされたくない</div>
-      </div>
-    </div>
-  </section>
+  <div class="wide layout top-layout">
+    <main class="main-col">
+      <section>
+        <h2 class="block-title">はじめての方へ</h2>
+        <a class="feature" href={`/articles/${pickup.id}/`}>
+          {pickup.data.image && <img src={pickup.data.image} alt="" />}
+          <div>
+            <span class="cat">{pickup.data.category}</span>
+            <span class="t">{pickup.data.title}</span>
+            <span class="d">{pickup.data.description}</span>
+          </div>
+        </a>
+      </section>
 
-  <section class="block alt">
-    <div class="wide">
-      <p class="eyebrow center">注目の手に職</p>
-      <h2 class="sec-title">使い古したブランド品が、よみがえる</h2>
-      <p class="sec-sub">色あせや傷を直して販売する「ブランドリペア」の実例です</p>
-      <div class="gallery">
-        <figure><img src={IMG.baLavender} alt="ラベンダー色のカードケースのリペア前と後" loading="lazy" /><figcaption>カードケース</figcaption></figure>
-        <figure><img src={IMG.baPinkZip} alt="ピンクの長財布のリペア前と後" loading="lazy" /><figcaption>長財布</figcaption></figure>
-        <figure><img src={IMG.baPinkBoy} alt="ピンクの二つ折り財布のリペア前と後" loading="lazy" /><figcaption>二つ折り財布</figcaption></figure>
-      </div>
-      <div class="stats">
-        <div><b>40〜80%</b><span>利益率（講座の実例）</span></div>
-        <div><b>1畳</b><span>あれば自宅で始められる</span></div>
-        <div><b>資格不要</b><span>必要なのは技術と知識</span></div>
-      </div>
-      <p class="note center">※仕上がりは素材や状態によって異なります。成果には個人差があります。</p>
-      <p class="center" style="margin-top:24px"><a class="btn" href="/brand-repair/">講座・体験会の詳細を見る</a></p>
-    </div>
-  </section>
+      <section>
+        <h2 class="block-title">新着記事</h2>
+        <ArticleList items={articles.slice(0, 6)} />
+      </section>
 
-  <section class="block">
-    <div class="wide">
-      <h2 class="sec-title">新着記事</h2>
-      <p class="sec-sub">はじめての方は、ここから読むのがおすすめです</p>
-      <div class="cards">
-        {articles.map((a) => (
-          <a class="card" href={`/articles/${a.id}/`}>
-            {a.data.image && <img src={a.data.image} alt="" loading="lazy" />}
-            <div class="body">
-              <span class="cat">{a.data.category}</span>
-              <span class="t">{a.data.title}</span>
-              <span class="d">{a.data.description.slice(0, 60)}…</span>
-            </div>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
+      <section>
+        <h2 class="block-title">ブランドリペアの実例</h2>
+        <div class="gallery">
+          <figure><img src={IMG.baLavender} alt="カードケースのリペア前と後" loading="lazy" /><figcaption>カードケース</figcaption></figure>
+          <figure><img src={IMG.baPinkZip} alt="長財布のリペア前と後" loading="lazy" /><figcaption>長財布</figcaption></figure>
+          <figure><img src={IMG.baPinkBoy} alt="二つ折り財布のリペア前と後" loading="lazy" /><figcaption>二つ折り財布</figcaption></figure>
+        </div>
+        <p class="note">※仕上がりは素材や状態によって異なります。</p>
+      </section>
 
-  <section class="block alt">
-    <div class="wide supervisor">
-      <img src={IMG.jun} alt={`技術監修 ${SITE.supervisor.name}`} loading="lazy" />
-      <div>
-        <p class="eyebrow">技術監修</p>
-        <h2>{SITE.supervisor.name}</h2>
-        <p class="note">{SITE.supervisor.org}</p>
-        <p>{SITE.supervisor.profile}</p>
-      </div>
-    </div>
-  </section>
+      {byCat.map(({ c, items }) => (
+        <section>
+          <h2 class="block-title">{c.name}<a class="see-all" href={`/category/${c.slug}/`}>一覧を見る</a></h2>
+          <ArticleList items={items} />
+        </section>
+      ))}
+    </main>
+    <Sidebar />
+  </div>
 </Base>

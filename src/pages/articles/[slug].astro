@@ -3,18 +3,22 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Cta from '../../components/Cta.astro';
 import Author from '../../components/Author.astro';
-import { SITE } from '../../site';
+import Sidebar from '../../components/Sidebar.astro';
+import ArticleList from '../../components/ArticleList.astro';
+import { SITE, IMG, catSlug } from '../../site';
 
 export async function getStaticPaths() {
   const articles = await getCollection('articles');
-  return articles.map((a) => ({ params: { slug: a.id }, props: { a } }));
+  return articles.map((a) => ({ params: { slug: a.id }, props: { a, all: articles } }));
 }
 
-const { a } = Astro.props;
+const { a, all } = Astro.props;
 const { Content, headings } = await render(a);
 const d = a.data;
 const fmt = (x: Date) => `${x.getFullYear()}年${x.getMonth() + 1}月${x.getDate()}日`;
 const toc = headings.filter((h) => h.depth === 2);
+const related = all.filter((x) => x.id !== a.id && x.data.category === d.category).slice(0, 4);
+const cslug = catSlug(d.category);
 
 const jsonLd: object[] = [
   {
@@ -28,6 +32,15 @@ const jsonLd: object[] = [
     author: { '@type': 'Person', name: SITE.author.name },
     publisher: { '@type': 'Organization', name: SITE.company.name },
   },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'ホーム', item: SITE.url + '/' },
+      { '@type': 'ListItem', position: 2, name: d.category, item: `${SITE.url}/category/${cslug}/` },
+      { '@type': 'ListItem', position: 3, name: d.title },
+    ],
+  },
 ];
 if (d.faq?.length) {
   jsonLd.push({
@@ -38,29 +51,41 @@ if (d.faq?.length) {
 }
 ---
 <Base title={d.title} description={d.description} image={d.image} jsonLd={jsonLd}>
-  <main class="article">
-    <div class="wrap">
-      <p class="crumb"><a href="/">トップ</a> ＞ {d.category}</p>
-      <h1>{d.title}</h1>
-      <p class="meta">
-        公開：{fmt(d.published)}{d.updated && `　更新：${fmt(d.updated)}`}　／　{SITE.author.name}
-      </p>
-      {d.image && <img class="eyecatch" src={d.image} alt={d.title} loading="eager" />}
-      {toc.length > 2 && (
-        <nav class="toc">
-          <b>目次</b>
-          <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
-        </nav>
-      )}
-      <div class="prose"><Content /></div>
-      {d.faq?.length && (
-        <section class="prose">
-          <h2>よくある質問</h2>
-          <dl class="faq">{d.faq.map((f) => (<div><dt>{f.q}</dt><dd>{f.a}</dd></div>))}</dl>
+  <div class="wide crumb"><a href="/">ホーム</a> ＞ <a href={`/category/${cslug}/`}>{d.category}</a> ＞ <span>{d.title}</span></div>
+  <div class="wide layout">
+    <main class="main-col">
+      <article class="post">
+        <a class="cat" href={`/category/${cslug}/`}>{d.category}</a>
+        <h1>{d.title}</h1>
+        <p class="meta">公開日：{fmt(d.published)}{d.updated && `　最終更新日：${fmt(d.updated)}`}</p>
+        <div class="byline">
+          <div class="by"><span class="avatar">あ</span><div><small>執筆</small><b>{SITE.author.name}</b></div></div>
+          <div class="by"><img src={IMG.jun} alt="" /><div><small>技術監修</small><b>{SITE.supervisor.name}</b></div></div>
+        </div>
+        {d.image && <img class="eyecatch" src={d.image} alt={d.title} loading="eager" />}
+        {toc.length > 2 && (
+          <nav class="toc">
+            <b>この記事の目次</b>
+            <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+          </nav>
+        )}
+        <div class="prose"><Content /></div>
+        {d.faq?.length && (
+          <section class="prose">
+            <h2>よくある質問</h2>
+            <dl class="faq">{d.faq.map((f) => (<div><dt>{f.q}</dt><dd>{f.a}</dd></div>))}</dl>
+          </section>
+        )}
+        <Cta />
+        <Author />
+      </article>
+      {related.length > 0 && (
+        <section class="related">
+          <h2 class="block-title">{d.category}の関連記事</h2>
+          <ArticleList items={related} />
         </section>
       )}
-      <Cta />
-      <Author />
-    </div>
-  </main>
+    </main>
+    <Sidebar />
+  </div>
 </Base>

@@ -28,11 +28,13 @@ export const FORMS = {
 };
 
 export const CATEGORIES = [
-  { name: 'ブランドリペア', slug: 'brand-repair' },
-  { name: '在宅の仕事', slug: 'zaitaku' },
-  { name: '手に職', slug: 'tenishoku' },
-  { name: '安全な副業', slug: 'anzen' },
+  { name: 'ブランドリペア', slug: 'brand-repair', desc: '中古ブランド品を直して販売する「ブランドリペア」の仕事内容、始め方、収益の実例を、現役の講師の監修で解説します。' },
+  { name: '在宅の仕事', slug: 'zaitaku', desc: '40代・50代の女性が自宅で続けられる仕事を、初期費用や収入の目安とあわせて紹介します。' },
+  { name: '手に職', slug: 'tenishoku', desc: '年齢に関係なく続けられる技術や資格を、身につけ方とあわせて紹介します。' },
+  { name: '安全な副業', slug: 'anzen', desc: '怪しい副業や詐欺の見分け方、スクール選びで失敗しないためのポイントをまとめます。' },
 ] as const;
+
+export const catSlug = (name: string) => CATEGORIES.find((c) => c.name === name)?.slug ?? 'brand-repair';
 
 // 写真（LPで使っている高画質の写真。UTAGEのメディアに保存されているもの）
 const S3 = 'https://utagesystem.s3.ap-northeast-1';

@@ -1,0 +1,13 @@
+---
+import Base from './Base.astro';
+import Sidebar from '../components/Sidebar.astro';
+interface Props { title: string; description?: string; image?: string }
+const { title, description, image } = Astro.props;
+---
+<Base title={title} description={description} image={image}>
+  <div class="wide crumb"><a href="/">ホーム</a> ＞ <span>{title}</span></div>
+  <div class="wide layout">
+    <main class="main-col"><article class="post"><slot /></article></main>
+    <Sidebar />
+  </div>
+</Base>

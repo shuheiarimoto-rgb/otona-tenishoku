@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import { SITE, IMG, CATEGORIES } from '../site';
+
+const articles = (await getCollection('articles')).sort(
+  (a, b) => b.data.published.valueOf() - a.data.published.valueOf(),
+);
+const counts = Object.fromEntries(CATEGORIES.map((c) => [c.name, articles.filter((a) => a.data.category === c.name).length]));
+---
+<aside class="sidebar">
+  <section class="side-box profile">
+    <p class="side-title">このメディアについて</p>
+    <p class="who">{SITE.name}</p>
+    <p class="small">40代・50代の女性が、在宅で一生続けられる手に職を見つけるためのメディアです。収入の例は、実際の講師・受講生の数字だけを載せています。</p>
+    <a class="more" href="/about/">運営者情報を見る</a>
+  </section>
+
+  <section class="side-box">
+    <p class="side-title">技術監修</p>
+    <div class="mini-person">
+      <img src={IMG.jun} alt={SITE.supervisor.name} loading="lazy" />
+      <div><b>{SITE.supervisor.name}</b><span>リペア歴8年・販売実績1,200品以上</span></div>
+    </div>
+  </section>
+
+  <a class="side-banner" href="/brand-repair/">
+    <img src={IMG.baPinkZip} alt="ブランドリペアのビフォーアフター" loading="lazy" />
+    <span>ブランドリペア<br /><b>無料体験会</b>の日程を見る</span>
+  </a>
+
+  <section class="side-box">
+    <p class="side-title">よく読まれている記事</p>
+    <ol class="rank">
+      {articles.slice(0, 5).map((a) => (
+        <li><a href={`/articles/${a.id}/`}>{a.data.title}</a></li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="side-box">
+    <p class="side-title">カテゴリー</p>
+    <ul class="cat-list">
+      {CATEGORIES.map((c) => (
+        <li><a href={`/category/${c.slug}/`}>{c.name}<span>{counts[c.name]}</span></a></li>
+      ))}
+    </ul>
+  </section>
+</aside>

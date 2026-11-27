@@ -1,14 +1,14 @@
 ---
-import Base from '../layouts/Base.astro';
+import Page from '../layouts/Page.astro';
 import { SITE } from '../site';
 ---
-<Base title="運営者情報" description={`${SITE.name}の運営者情報です。運営会社、編集責任者、技術監修者を掲載しています。`}>
-<main class="article"><div class="wrap prose">
+<Page title="運営者情報" description={`${SITE.name}の運営者情報です。運営会社、編集責任者、技術監修者を掲載しています。`}>
   <h1>運営者情報</h1>
   <div class="lead">
     {SITE.name}は、{SITE.company.name}が運営しています。記事は{SITE.author.name}が書き、ブランドリペアの技術は{SITE.supervisor.name}が監修しています。
   </div>
 
+  <div class="prose">
   <h2>運営会社</h2>
   <table>
     <tr><th>会社名</th><td>{SITE.company.name}</td></tr>
@@ -28,5 +28,5 @@ import { SITE } from '../site';
     <li>収入の例は、実際の講師・受講生の数字だけを載せます。成果には個人差があります。</li>
     <li>情報が古くなったときは、更新日を書いて内容を直します。</li>
   </ul>
-</div></main>
-</Base>
+  </div>
+</Page>

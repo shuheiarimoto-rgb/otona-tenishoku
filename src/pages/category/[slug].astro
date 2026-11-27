@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import ArticleList from '../../components/ArticleList.astro';
+import { CATEGORIES } from '../../site';
+
+export function getStaticPaths() {
+  return CATEGORIES.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+const items = (await getCollection('articles'))
+  .filter((a) => a.data.category === c.name)
+  .sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
+---
+<Base title={`${c.name}の記事一覧`} description={c.desc} noindex={items.length === 0}>
+  <div class="wide crumb"><a href="/">ホーム</a> ＞ <span>{c.name}</span></div>
+  <div class="wide layout">
+    <main class="main-col">
+      <header class="cat-head">
+        <p class="eyebrow">CATEGORY</p>
+        <h1>{c.name}</h1>
+        <p>{c.desc}</p>
+      </header>
+      {items.length > 0 ? <ArticleList items={items} /> : <p class="empty">このカテゴリーの記事は、ただいま準備中です。</p>}
+    </main>
+    <Sidebar />
+  </div>
+</Base>

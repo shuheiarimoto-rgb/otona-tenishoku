@@ -1,16 +1,18 @@
 ---
 import '../styles/global.css';
-import { SITE, FORMS } from '../site';
+import { SITE, CATEGORIES } from '../site';
 
 interface Props {
   title: string;
   description?: string;
   image?: string;
+  noindex?: boolean;
   jsonLd?: object[];
 }
-const { title, description = SITE.description, image, jsonLd = [] } = Astro.props;
+const { title, description = SITE.description, image, noindex = false, jsonLd = [] } = Astro.props;
 const fullTitle = title === SITE.name ? `${SITE.name}｜40代・50代女性の在宅でできる仕事` : `${title}｜${SITE.name}`;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const path = Astro.url.pathname;
 
 const org = {
   '@context': 'https://schema.org',
@@ -28,6 +30,7 @@ const org = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -44,27 +47,41 @@ const org = {
   </head>
   <body>
     <header class="site">
-      <div class="wide">
-        <a class="logo" href="/"><b>{SITE.name}</b><small>40代・50代からの在宅ワーク</small></a>
-        <nav>
-          <a href="/articles/brand-repair-toha/">ブランドリペアとは</a>
-          <a href="/about/">運営者情報</a>
-          <a class="nav-cta" href="/brand-repair/">体験会</a>
-        </nav>
+      <div class="wide head-top">
+        <a class="logo" href="/"><b>{SITE.name}</b><small>40代・50代女性のための「在宅でできる仕事」情報メディア</small></a>
+        <a class="head-cta" href="/brand-repair/">無料体験会</a>
       </div>
+      <nav class="gnav" aria-label="カテゴリー">
+        <div class="wide">
+          <a href="/" class={path === '/' ? 'on' : ''}>ホーム</a>
+          {CATEGORIES.map((c) => (
+            <a href={`/category/${c.slug}/`} class={path.startsWith(`/category/${c.slug}`) ? 'on' : ''}>{c.name}</a>
+          ))}
+          <a href="/about/" class={path.startsWith('/about') ? 'on' : ''}>運営者情報</a>
+        </div>
+      </nav>
     </header>
     <slot />
     <footer class="site">
-      <div class="wide">
-        <a class="logo" href="/"><b>{SITE.name}</b></a>
-        <p style="margin:12px 0 16px">40代・50代の女性が、在宅で一生続けられる手に職を見つけるためのメディアです。</p>
-        <p>
-          <a href="/brand-repair/">ブランドリペア講座・体験会</a>
+      <div class="wide foot-grid">
+        <div>
+          <a class="logo" href="/"><b>{SITE.name}</b></a>
+          <p class="foot-desc">40代・50代の女性が、在宅で一生続けられる手に職を見つけるためのメディアです。運営：{SITE.company.name}</p>
+        </div>
+        <div>
+          <p class="foot-title">カテゴリー</p>
+          {CATEGORIES.map((c) => <a href={`/category/${c.slug}/`}>{c.name}</a>)}
+        </div>
+        <div>
+          <p class="foot-title">このサイトについて</p>
           <a href="/about/">運営者情報</a>
-        </p>
-        <p style="margin-top:16px">© {new Date().getFullYear()} {SITE.company.name}</p>
+          <a href="/policy/">編集方針</a>
+          <a href="/privacy/">プライバシーポリシー</a>
+          <a href="/brand-repair/">ブランドリペア講座・体験会</a>
+        </div>
       </div>
+      <p class="wide copy">© {new Date().getFullYear()} {SITE.company.name}</p>
     </footer>
-    <div class="sticky-cta"><a class="btn" href="/brand-repair/#taikenkai">ブランドリペア体験会の日程を見る</a></div>
+    <div class="sticky-cta"><a class="btn" href="/brand-repair/#taikenkai">ブランドリペア無料体験会の日程を見る</a></div>
   </body>
 </html>

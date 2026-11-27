@@ -1,0 +1,18 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { items: CollectionEntry<'articles'>[] }
+const { items } = Astro.props;
+const fmt = (x: Date) => `${x.getFullYear()}.${String(x.getMonth() + 1).padStart(2, '0')}.${String(x.getDate()).padStart(2, '0')}`;
+---
+<div class="alist">
+  {items.map((a) => (
+    <a class="aitem" href={`/articles/${a.id}/`}>
+      {a.data.image && <img src={a.data.image} alt="" loading="lazy" />}
+      <div>
+        <span class="cat">{a.data.category}</span>
+        <span class="t">{a.data.title}</span>
+        <span class="date">{fmt(a.data.updated ?? a.data.published)}</span>
+      </div>
+    </a>
+  ))}
+</div>
